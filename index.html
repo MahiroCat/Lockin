@@ -1,7 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LockIn — a ranked, squad-based study application that converts verified focus time into experience points.">
 <title>LockIn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
 <style>
 /* ============================================================
    LockIn — ranked study app prototype
@@ -115,6 +123,14 @@ main{flex:1;min-width:0;padding:26px 30px 90px;max-width:1180px}
 }
 .card.pad-lg{padding:24px}
 .grid{display:grid;gap:16px}
+/* Column counts live in classes, never in style attributes: an inline
+   grid-template-columns outranks the media query and silently defeats it. */
+.g2{grid-template-columns:1fr 1fr}
+.g2b{grid-template-columns:1fr 1.15fr}
+.s2{grid-template-columns:1fr 1fr}
+/* A grid item defaults to min-width:auto and so refuses to shrink below its
+   content, which is what pushed the layout past the viewport at 390 px. */
+.grid>*,.hero>*,.lbrow>*{min-width:0}
 .row{display:flex;gap:12px;align-items:center}
 .wrap{flex-wrap:wrap}
 .sp{flex:1}
@@ -363,6 +379,8 @@ input::placeholder{color:var(--faint)}
   .navbtn{width:auto;flex:1;height:46px}
   main{padding:18px 14px 84px}
   .statgrid{grid-template-columns:repeat(3,1fr)}
+  .hero,.g2,.g2b,.s2{grid-template-columns:1fr}
+  .lbrow .nm,.lbrow .who,.tk .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ring{width:210px;height:210px}
   .clock{font-size:42px}
   .vhead h1{font-size:23px}
@@ -459,7 +477,7 @@ input::placeholder{color:var(--faint)}
         </div>
       </div>
 
-      <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="grid g2">
         <div class="card">
           <div class="row" style="justify-content:space-between;margin-bottom:13px">
             <div class="lbl">Today's tasks</div>
@@ -598,7 +616,7 @@ input::placeholder{color:var(--faint)}
         <button class="btn sm ghost" id="btnReset">Reset demo data</button>
       </div>
 
-      <div class="grid" style="grid-template-columns:1fr 1.15fr">
+      <div class="grid g2b">
         <div class="card pad-lg">
           <div class="row" style="gap:15px;margin-bottom:20px">
             <div class="rank-badge" id="profBadge" style="--sz:62px"></div>
@@ -607,7 +625,7 @@ input::placeholder{color:var(--faint)}
               <div class="sub" style="color:var(--muted);font-size:12.5px" id="profHandle">@you · Night Shift</div>
             </div>
           </div>
-          <div class="statgrid" style="grid-template-columns:1fr 1fr">
+          <div class="statgrid s2">
             <div class="stat"><div class="n tnum" id="pSessions">0</div><div class="k">Sessions</div></div>
             <div class="stat"><div class="n tnum" id="pMinutes">0</div><div class="k">Minutes focused</div></div>
             <div class="stat"><div class="n tnum" id="pTasks">0</div><div class="k">Tasks done</div></div>
@@ -1223,3 +1241,5 @@ function toast(msg, win){
   renderAll();
 })();
 </script>
+</body>
+</html>
